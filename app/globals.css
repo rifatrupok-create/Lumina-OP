@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: var(--user-font-family, var(--font-inter)), system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: var(--user-font-size, 15px);
+  line-height: var(--user-line-height, 1.65);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+}
+
+/* ── Theme tokens ──────────────────────────────────────────── */
+:root {
+  --color-bg:     #f8f7f4;
+  --color-card:   #ffffff;
+  --color-border: #e5e4e0;
+  --color-text:   #1f2937;
+  --color-muted:  #6b7280;
+  --color-accent: #0f766e;
+}
+
+.dark {
+  --color-bg:     #0f172a;
+  --color-card:   #1e2937;
+  --color-border: #334155;
+  --color-text:   #f1f5f9;
+  --color-muted:  #94a3b8;
+  --color-accent: #5eead4;
+}
+
+/* ── Safe-area helpers (iOS notch / home indicator) ─────────── */
+/* viewport-fit=cover is set in layout.tsx so env() resolves correctly */
+.pb-safe-mobile {
+  padding-bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 640px) {
+  .pb-safe-mobile {
+    padding-bottom: 6rem; /* matches sm:pb-24 */
+  }
+}
+
+/* ── Breaking-news ticker ───────────────────────────────────── */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+  transition: animation-play-state 120ms ease;
+}
+
+/* Slower on mobile — more readable on small screens */
+@media (max-width: 768px) {
+  .ticker-track {
+    animation: marquee 42s linear infinite;
+  }
+}
+
+/* Pause on hover (desktop) */
+.ticker-area:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Tap-to-pause on mobile */
+.ticker-area.paused .ticker-track {
+  animation-play-state: paused;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ticker-area.paused .ticker-track::-webkit-scrollbar {
+  display: none;
+}
+
+.ticker-area.paused .ticker-track > * {
+  scroll-snap-align: start;
+}
+
+/* Respect reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none !important;
+  }
+}
+
+/* Soft edge fade on ticker */
+.ticker-area {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+/* ── Scrollbar hide (for category chips horizontal scroll) ──── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Loading sweep animation ────────────────────────────────── */
+@keyframes loading-sweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(500%); }
+}
+
+.animate-loading-sweep {
+  animation: loading-sweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ── Keyboard focus visibility (a11y) ─────────────────────────── */
+/* Tab-navigation gets a clear accent ring on every interactive element
+   without affecting mouse/touch users (:focus-visible only). */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
