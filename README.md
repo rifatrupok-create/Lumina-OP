@@ -117,6 +117,10 @@ Apply the schema on first deploy with `npx prisma migrate deploy` (or `prisma db
 | `POST /api/submit-rss` | Public "suggest a source" form (SSRF-guarded, rate-limited) |
 | `GET /rss.xml` | Your aggregated feed, re-exported as RSS |
 
+## Contact
+
+Questions, feedback, or source suggestions: **contact@rupokri.ca**
+
 ## License
 
 [MIT](LICENSE) © Rifat Rupok
